@@ -37,6 +37,48 @@ header.wrap{margin-top:12px;margin-bottom:16px}
 .history-label{margin:0 0 8px;line-height:1.45;color:#b3c5db;font-size:11px;overflow-wrap:anywhere}
 
 .status-meta{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:7px;min-width:0;max-width:100%}.status-updated{color:#8ee8ff;font-size:13px;font-weight:650;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.quota-note{margin-bottom:0}@media(max-width:700px){.status-meta{align-items:flex-start;text-align:left}}
+
+/* Monitorizare: trei modele alăturate inclusiv pe mobil. */
+.models[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.status-overview{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-inline:30px}
+.status-overview .stat{min-width:0}
+.status-overview .stat:last-child{grid-column:auto}
+.status-overview .stat-value,.status-overview .small{overflow-wrap:anywhere}
+
+.models[data-count="3"] .model{padding:18px}
+.models[data-count="3"] .model-title{display:block}
+.models[data-count="3"] .model h3{overflow-wrap:anywhere}
+.models[data-count="3"] .model-state{display:block;overflow-wrap:anywhere}
+.models[data-count="3"] .metric-row{gap:7px}
+.models[data-count="1"]{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){
+ .models[data-count="3"]{gap:7px;padding-inline:12px}
+ .status-overview{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding-inline:12px}
+
+ .models[data-count="3"] .model{padding:11px}
+ .models[data-count="3"] .metric-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:660px){
+ .models[data-count="3"]{gap:5px;padding:0 7px 12px}
+ .status-overview{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:12px 7px}
+ .status-overview .stat,.status-overview .stat+.stat,.status-overview .stat:last-child{grid-column:auto;padding:7px 5px;border:1px solid #50728d;border-radius:10px;min-width:0}
+ .status-overview .micro{font-size:8px;line-height:1.3;letter-spacing:.035em;overflow-wrap:anywhere}
+ .status-overview .stat-value{font-size:clamp(11px,3vw,16px);line-height:1.2;margin:5px 0}
+ .status-overview .small{font-size:9px;line-height:1.25}
+
+ .models[data-count="3"] .model{padding:7px 5px;border-radius:10px}
+ .models[data-count="3"] .micro{font-size:8px;letter-spacing:.035em;line-height:1.3}
+ .models[data-count="3"] .model h3{font-size:clamp(11px,3vw,16px);line-height:1.2;min-height:2.5em;margin:4px 0}
+ .models[data-count="3"] .model-state{font-size:9px;line-height:1.25;min-height:3em;margin:0 0 5px}
+ .models[data-count="3"] .history-label{font-size:8px;line-height:1.3;min-height:3em;overflow-wrap:anywhere}
+ .models[data-count="3"] .chart{height:40px;padding:3px 2px 0;gap:2px;border-radius:6px}
+ .models[data-count="3"] .chart-col{gap:1px}
+ .models[data-count="3"] .axis{font-size:8px;gap:2px;flex-wrap:wrap;line-height:1.3}
+ .models[data-count="3"] .axis span:nth-child(2){order:3;flex:0 0 100%;text-align:center}
+ .models[data-count="3"] .metric-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 3px;margin-top:8px}
+ .models[data-count="3"] .metric-row strong{font-size:14px}
+ .models[data-count="3"] .metric-row span{font-size:8px;line-height:1.2;display:block}
+}
 </style><link rel="icon" type="image/jpeg" href="logo-cg-ai.jpg"/><style id="restoredFaqStyle">
 /* Restored FAQ styling, isolated to this section */
 #intrebari{--bg: #050b18;--bg-deep: #040812;--text: #f5f9ff;--text-soft: #d2e0f5;--muted: #93abc9;--blue: #3b82f6;--blue-deep: #1d4ed8;--cyan: #38bdf8;--ice: #bae6fd;--teal: #38bdf8;--green: #3b82f6;--amber: #f59e0b;--red: #f87171;--mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;--glass-bg: linear-gradient(
@@ -467,14 +509,14 @@ const $=id=>document.getElementById(id); function model(name,role,data,online,hi
 if(!n){status='Fără date recente';tone='unknown'}else if(!observed){status='Disponibilitate neconfirmată';tone='unknown'}else if(observed>=5&&e/observed>=.3){status='Erori 503 frecvente';tone=e/observed>=.8?'bad':'warn'}else if(e||o){status='Erori observate';tone='warn'}else if(observed<5){status='HTTP 2xx · eșantion redus';tone='unknown'}else{status='HTTP 2xx observat';tone='good'}
 if(!online&&!historyAt){status='Necunoscut';tone='unknown'}if(historyAt){status='Ultima stare: '+status}const max=data?Math.max(...data.flat(),1):1;const graph=(data||Array.from({length:5},()=>[0,0,0,0])).map((x,i)=>`<div class="chart-col" title="Minut ${i+1}: ${x[0]} HTTP 2xx, ${x[1]} HTTP 503, ${x[2]} HTTP 429, ${x[3]} alte rezultate">${['okbar','errbar','quotabar','otherbar'].map((cls,j)=>`<i class="${cls}" style="height:${x[j]/max*100}%"></i>`).join('')}</div>`).join('');return `<article class="model"><div class="model-title"><div><div class="micro">${role}</div><h3>${name}</h3></div><span class="model-state ${tone}">● ${status}</span></div><div class="small history-label">${historyAt?'ISTORIC · captură la '+formatAt(historyAt)+' ('+ageLabel(historyAt)+')':'LIVE · ultimele 5 minute'}</div><div class="chart" aria-label="Rezultate API observate pe minut">${graph}</div><div class="axis"><span>−5 min</span><span>${n} apeluri încheiate</span><span>${historyAt?'captură':'acum'}</span></div><div class="metric-row"><div><strong class="success-value">${n?ok:'—'}</strong><span>HTTP 2xx</span></div><div><strong class="${e?'warn':''}">${n?e:'—'}</strong><span>HTTP 503</span></div><div><strong class="quota-value">${n?q:'—'}</strong><span>HTTP 429</span></div><div><strong>${n?o:'—'}</strong><span>Alte erori</span></div></div></article>`}
 const endpoint='https://ro-sub-translator-addon.onrender.com/status';
-const knownNames={'gemini-3.5-flash-lite':'Gemini 3.5 Flash Lite','gemini-3.1-flash-lite':'Gemini 3.1 Flash Lite'};
+const knownNames={'gemini-helium':'Gemini 4 Helium','gemini-3.5-flash-lite':'Gemini 3.5 Flash Lite','gemini-3.1-flash-lite':'Gemini 3.1 Flash Lite'};
 function safeName(name){return knownNames[name] || String(name).replace(/[^a-zA-Z0-9._ -]/g,'').slice(0,100) || 'Gemini'}
 function total(m){return m.buckets.flat().reduce((a,b)=>a+b,0)}
 function count(m,i){return m.buckets.reduce((a,b)=>a+b[i],0)}
-function valid(d){return d?.ok===true && d.windowSeconds===300 && Number.isSafeInteger(d.activeJobs) && d.activeJobs>=0 && Number.isSafeInteger(d.maxJobs) && d.maxJobs>0 && Array.isArray(d.models) && d.models.length>=1 && d.models.length<=2 && d.models[0]?.role==='primary' && (d.models.length===1 || d.models[1]?.role==='fallback') && d.models.every(m=>typeof m.name==='string' && Array.isArray(m.buckets) && m.buckets.length===5 && m.buckets.every(b=>Array.isArray(b)&&b.length===4&&b.every(n=>Number.isSafeInteger(n)&&n>=0))) && typeof d.updatedAt==='string' && Number.isFinite(Date.parse(d.updatedAt))}
-function state(d){const p=d.models[0],r=d.models[1];const observed=m=>total(m)-count(m,2);const frequent=m=>m&&observed(m)>=5&&count(m,1)/observed(m)>=.3;
-if(frequent(p)&&frequent(r))return ['Serviciu degradat','bad','503 pe ambele modele','Ambele modele au returnat frecvent HTTP 503. Traducerile pot întârzia sau eșua temporar.'];
-if(frequent(p)||frequent(r))return ['Întârzieri posibile','warn','HTTP 503 frecvent','Cel puțin un model a returnat frecvent HTTP 503. Disponibilitatea poate varia între cereri.'];
+function valid(d){return d?.ok===true && d.windowSeconds===300 && Number.isSafeInteger(d.activeJobs) && d.activeJobs>=0 && Number.isSafeInteger(d.maxJobs) && d.maxJobs>0 && Array.isArray(d.models) && d.models.length>=1 && d.models.length<=3 && d.models[0]?.role==='primary' && d.models.slice(1).every(m=>m?.role==='fallback') && new Set(d.models.map(m=>m?.name)).size===d.models.length && d.models.every(validModel) && typeof d.updatedAt==='string' && Number.isFinite(Date.parse(d.updatedAt))}
+function state(d){const p=d.models[0];const observed=m=>total(m)-count(m,2);const frequent=m=>m&&observed(m)>=5&&count(m,1)/observed(m)>=.3;
+if(d.models.length>1&&d.models.every(frequent))return ['Serviciu degradat','bad','503 pe toate modelele','Toate modelele au returnat frecvent HTTP 503. Traducerile pot întârzia sau eșua temporar.'];
+if(d.models.some(frequent))return ['Întârzieri posibile','warn','HTTP 503 frecvent','Cel puțin un model a returnat frecvent HTTP 503. Disponibilitatea poate varia între cereri.'];
 if(d.models.some(m=>count(m,1)||count(m,3)))return ['Erori observate','warn','Erori în eșantion','Au fost observate erori API recente, altele decât 429. Traducerile pot întârzia.'];
 if(!observed(p)&&count(p,2))return ['Disponibilitate neconfirmată','unknown','Doar HTTP 429 pe principal','Modelul principal are doar răspunsuri 429 în eșantion. Acestea nu confirmă disponibilitatea generală.'];
 if(observed(p)<5)return ['Date insuficiente','unknown',observed(p)?'Eșantion redus':'Fără cereri recente pe principal','Serverul răspunde, dar nu avem suficiente date recente pentru a evalua modelul principal.'];
@@ -483,14 +525,14 @@ return ['Funcționare normală observată','good','HTTP 2xx în eșantion',d.mod
 const HISTORY_TTL=24*60*60*1000;
 function recentAt(at,now=Date.now()){return Number.isSafeInteger(at)&&at<=now&&now-at<HISTORY_TTL}
 function validModel(m){return m&&typeof m.name==='string'&&m.name.length<=100&&['primary','fallback'].includes(m.role)&&Array.isArray(m.buckets)&&m.buckets.length===5&&m.buckets.every(b=>Array.isArray(b)&&b.length===4&&b.every(n=>Number.isSafeInteger(n)&&n>=0))}
-function cleanHistory(h,now=Date.now()){const out={models:[],overall:null};if(!h||typeof h!=='object')return out;if(Array.isArray(h.models))out.models=h.models.filter(x=>x&&recentAt(x.at,now)&&validModel(x.model)&&total(x.model)>0).slice(0,2);if(h.overall&&recentAt(h.overall.at,now)&&Array.isArray(h.overall.models)&&h.overall.models.length>=1&&h.overall.models.length<=2&&h.overall.models.every(validModel)&&h.overall.models.some(m=>total(m)>0))out.overall=h.overall;return out}
+function cleanHistory(h,now=Date.now()){const out={models:[],overall:null};if(!h||typeof h!=='object')return out;if(Array.isArray(h.models))out.models=h.models.filter(x=>x&&recentAt(x.at,now)&&validModel(x.model)&&total(x.model)>0).slice(0,3);if(h.overall&&recentAt(h.overall.at,now)&&Array.isArray(h.overall.models)&&h.overall.models.length>=1&&h.overall.models.length<=3&&h.overall.models[0]?.role==='primary'&&h.overall.models.slice(1).every(m=>m?.role==='fallback')&&new Set(h.overall.models.map(m=>m?.name)).size===h.overall.models.length&&h.overall.models.every(validModel)&&h.overall.models.some(m=>total(m)>0))out.overall=h.overall;return out}
 let history={models:[],overall:null};
 function remember(d){const at=Date.parse(d.updatedAt);if(d.historySeconds===86400&&d.history&&typeof d.history==='object'){history=cleanHistory(d.history,at);history.models=history.models.filter(x=>d.models.some(m=>m.name===x.model.name&&m.role===x.model.role));if(history.overall&&(history.overall.models.length!==d.models.length||!d.models.every((m,i)=>history.overall.models[i].name===m.name&&history.overall.models[i].role===m.role)))history.overall=null;}else{history={models:[],overall:null};}}
 function formatAt(at){return new Date(at).toLocaleString('ro-RO',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
 function ageLabel(at){const min=Math.max(0,Math.floor((Date.now()-at)/60000));return min<1?'sub 1 min':min<60?min+' min în urmă':Math.floor(min/60)+' h '+(min%60)+' min în urmă'}
-function modelCard(m,at=null,online=true){return model(safeName(m.name),m.role==='primary'?'MODEL PRINCIPAL':'MODEL DE REZERVĂ',m.buckets,online,at)}
-function display(d){remember(d);const [label,tone,detail,msg]=state(d);const idle=!d.models.some(m=>total(m)>0);$('render').textContent='● Online';$('render').className='stat-value good';$('renderDetail').textContent='Versiune '+String(d.version||'—');$('load').textContent=d.activeJobs+' / '+d.maxJobs;const last=idle&&history.overall?state(history.overall):null;$('overall').textContent=last?last[0]:idle?'Fără activitate recentă':label;$('overall').className='stat-value '+(last?last[1]:idle?'unknown':tone);$('overallDetail').textContent=last?'Stare istorică · captură: '+ageLabel(history.overall.at)+' · fără activitate recentă':detail;$('models').innerHTML=d.models.map(m=>{const cached=history.models.find(x=>x.model.name===m.name&&x.model.role===m.role);return total(m)===0&&cached?modelCard(cached.model,cached.at):modelCard(m)}).join('');$('notice').textContent=idle&&history.overall?'Serverul răspunde. Nu sunt cereri în ultimele 5 minute; datele salvate sunt istorice și nu indică starea actuală a Gemini.':msg;$('notice').className='notice '+(idle?'unknown':tone);$('statusUpdated').textContent='Actualizat la '+new Date(d.updatedAt).toLocaleTimeString('ro-RO')+({loading:' · Se încarcă istoricul salvat',error:' · Sincronizare Backblaze indisponibilă',disabled:' · Istoric doar în memoria serverului'}[d.historyPersistence]||(!d.historySeconds?' · Istoric pe server indisponibil':''));}
-function unavailable(online){history=cleanHistory(history);$('render').textContent=online?'● Online':'● Neverificat';$('render').className='stat-value '+(online?'good':'unknown');$('renderDetail').textContent=online?'Monitorizare indisponibilă':'Conexiune indisponibilă';$('load').textContent='—';$('overall').textContent='Necunoscut';$('overall').className='stat-value unknown';$('overallDetail').textContent=history.overall?'Ultima stare: '+state(history.overall)[0]+' · '+ageLabel(history.overall.at):'Date indisponibile';$('models').innerHTML=history.models.map(x=>modelCard(x.model,x.at,false)).join('');$('notice').textContent=(online?'Serverul răspunde, dar monitorizarea nu este disponibilă.':'Nu am putut verifica serverul. Poate fi o problemă de conexiune sau de server.')+(history.models.length?' Graficele afișate sunt ultimele date primite în această pagină.':'');$('notice').className='notice unknown';$('statusUpdated').textContent='Se va încerca din nou automat.';}
+function modelCard(m,at=null,online=true){const role=m.role==='primary'?'MODEL PRINCIPAL':m.name==='gemini-3.1-flash-lite'?'MODEL DE REZERVĂ FINALĂ':'MODEL DE REZERVĂ';return model(safeName(m.name),role,m.buckets,online,at)}
+function display(d){remember(d);const [label,tone,detail,msg]=state(d);const idle=!d.models.some(m=>total(m)>0);$('render').textContent='● Online';$('render').className='stat-value good';$('renderDetail').textContent='Versiune '+String(d.version||'—');$('load').textContent=d.activeJobs+' / '+d.maxJobs;const last=idle&&history.overall?state(history.overall):null;$('overall').textContent=last?last[0]:idle?'Fără activitate recentă':label;$('overall').className='stat-value '+(last?last[1]:idle?'unknown':tone);$('overallDetail').textContent=last?'Stare istorică · captură: '+ageLabel(history.overall.at)+' · fără activitate recentă':detail;$('models').dataset.count=String(d.models.length);$('models').innerHTML=d.models.map(m=>{const cached=history.models.find(x=>x.model.name===m.name&&x.model.role===m.role);return total(m)===0&&cached?modelCard(cached.model,cached.at):modelCard(m)}).join('');$('notice').textContent=idle&&history.overall?'Serverul răspunde. Nu sunt cereri în ultimele 5 minute; datele salvate sunt istorice și nu indică starea actuală a Gemini.':msg;$('notice').className='notice '+(idle?'unknown':tone);$('statusUpdated').textContent='Actualizat la '+new Date(d.updatedAt).toLocaleTimeString('ro-RO')+({loading:' · Se încarcă istoricul salvat',error:' · Sincronizare Backblaze indisponibilă',disabled:' · Istoric doar în memoria serverului'}[d.historyPersistence]||(!d.historySeconds?' · Istoric pe server indisponibil':''));}
+function unavailable(online){history=cleanHistory(history);$('render').textContent=online?'● Online':'● Neverificat';$('render').className='stat-value '+(online?'good':'unknown');$('renderDetail').textContent=online?'Monitorizare indisponibilă':'Conexiune indisponibilă';$('load').textContent='—';$('overall').textContent='Necunoscut';$('overall').className='stat-value unknown';$('overallDetail').textContent=history.overall?'Ultima stare: '+state(history.overall)[0]+' · '+ageLabel(history.overall.at):'Date indisponibile';$('models').dataset.count=String(history.models.length);$('models').innerHTML=history.models.map(x=>modelCard(x.model,x.at,false)).join('');$('notice').textContent=(online?'Serverul răspunde, dar monitorizarea nu este disponibilă.':'Nu am putut verifica serverul. Poate fi o problemă de conexiune sau de server.')+(history.models.length?' Graficele afișate sunt ultimele date primite în această pagină.':'');$('notice').className='notice unknown';$('statusUpdated').textContent='Se va încerca din nou automat.';}
 let polling=false;async function requestJSON(url){const c=new AbortController();const timeout=setTimeout(()=>c.abort(),8000);try{const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timeout)}}
 async function refresh(){if(document.hidden||polling)return;polling=true;try{const d=await requestJSON(endpoint);if(!valid(d))throw Error('invalid status');display(d)}catch{let online=false;try{online=(await requestJSON(endpoint.replace(/status$/,'health')))?.ok===true}catch{}unavailable(online)}finally{polling=false}}
 refresh();setInterval(refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
