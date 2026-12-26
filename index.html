@@ -255,7 +255,6 @@ header.wrap{margin-top:12px;margin-bottom:16px}
 <style id="cinematic-rotation-style">
 .hero .cinematic-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;z-index:-4;transition:opacity 1.4s ease;pointer-events:none}.hero .cinematic-scene.front{z-index:-3}.hero .cinematic-scene.shown{opacity:1}.hero .cinematic-scene.instant{transition:none!important}
 @media(max-width:600px){.hero .cinematic-scene{object-position:77% center}.hero .hero-caption{bottom:42px}}
-@media(prefers-reduced-motion:reduce){.hero .cinematic-scene{transition:none!important}}
 
 /* Status: cotele API sunt separate de disponibilitate. */
 .chart-col i{width:calc((100% - 6px)/4)}.chart .okbar{background:#22c55e}.chart .errbar{background:#f97316}.chart .quotabar{background:#94a3b8}.chart .otherbar{background:#a78bfa}.metric-row .quota-value{color:#94a3b8}.metric-row .success-value{color:#4ade80}.status-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0;font-size:12px;color:var(--muted)}.status-legend span{display:inline-flex;align-items:center;gap:6px}.status-legend i{width:9px;height:9px;border-radius:2px;flex:none}.status-legend .okbar{background:#22c55e}.status-legend .errbar{background:#f97316}.status-legend .quotabar{background:#94a3b8}.status-legend .otherbar{background:#a78bfa}.quota-note{font-size:12px;line-height:1.55;color:var(--muted);margin:8px 0 0}
@@ -674,17 +673,17 @@ footer{border-color:var(--dyn-border-soft)}
     transparent 74%
   );
 }
-@media(hover:hover) and (pointer:fine){
-  .ro-glass-fx.ro-lit::before,
-  .ro-glass-fx.ro-lit::after,
-  #intrebari .glass-surface.ro-lit::after{opacity:1}
-  .ro-glass-fx.ro-lit{border-color:var(--dyn-border-strong)}
-}
+.ro-glass-fx.ro-lit::before,
+.ro-glass-fx.ro-lit::after,
+#intrebari .glass-surface.ro-lit::after{opacity:1}
+.ro-glass-fx.ro-lit{border-color:var(--dyn-border-strong)}
 @media(prefers-reduced-motion:reduce){
-  .hero-stage{transform:none!important}
-  .hero-stage .cinematic-scene{animation:none!important;transform:none!important}
-  .hero-atmosphere{animation:none!important}
-  #roHeroDust{display:none!important}
+  .hero .hero-stage .cinematic-scene:not(.instant){transition:opacity 1.45s cubic-bezier(.4,0,.2,1)!important}
+  .hero .hero-stage .cinematic-scene.kb-a{animation:roKbA 18s linear forwards!important}
+  .hero .hero-stage .cinematic-scene.kb-b{animation:roKbB 18s linear forwards!important}
+  .hero .hero-atmosphere{animation:roBeamBreath 11s ease-in-out infinite alternate!important}
+  .ro-glass-fx::before,.ro-glass-fx::after,#intrebari .glass-surface::after{transition:opacity .32s ease!important}
+  header.wrap .nav{transition:background .28s ease,border-color .28s ease,box-shadow .28s ease!important}
 }
 </style>
 <style id="ro-sticky-nav-style">
@@ -973,21 +972,21 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 (()=>{'use strict';
 const scenes=[{"title":"Science-fiction","src":"fundal-01.webp"},{"title":"Mister","src":"fundal-02.webp"},{"title":"Aventură spațială","src":"fundal-03.webp"},{"title":"Fantasy","src":"fundal-04.webp"},{"title":"Acțiune futuristă","src":"fundal-05.webp"},{"title":"Western","src":"fundal-06.webp"},{"title":"Aventură subacvatică","src":"fundal-07.webp"},{"title":"Postapocaliptic","src":"fundal-08.webp"},{"title":"Supraviețuire","src":"fundal-09.webp"},{"title":"Aventură istorică","src":"fundal-10.webp"},{"title":"Film noir","src":"fundal-11.webp"},{"title":"Aurora boreală","src":"fundal-12.webp"},{"title":"Templu scufundat","src":"fundal-13.webp"},{"title":"Expres montan","src":"fundal-14.webp"},{"title":"Far în furtună","src":"fundal-15.webp"}];
 const hero=document.querySelector('.hero'),layers=[...hero.querySelectorAll('.cinematic-scene')];
-const motion=matchMedia('(prefers-reduced-motion: reduce)');let timer=null,busy=false,current=-1,front=0,deck=[],kbToggle=0;
+let timer=null,busy=false,current=-1,front=0,deck=[],kbToggle=0;
 function shuffle(){deck=scenes.map((_,i)=>i);for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}if(deck[0]===current&&deck.length>1)[deck[0],deck[1]]=[deck[1],deck[0]];}
 function schedule(){clearTimeout(timer);if(!busy&&!document.hidden)timer=setTimeout(advance,15000);}
 async function advance(){if(busy)return;busy=true;clearTimeout(timer);try{
  if(!deck.length)shuffle();const n=deck.shift(),first=current<0,target=first?front:1-front,incoming=layers[target],outgoing=layers[front];
  incoming.classList.remove('shown','front','kb-a','kb-b');incoming.src=scenes[n].src;await incoming.decode();
  const kbClass=(kbToggle++%2===0)?'kb-a':'kb-b';
- const payload={img:incoming,scene:scenes[n],index:n,first,instant:motion.matches};
+ const payload={img:incoming,scene:scenes[n],index:n,first,instant:false};
  window.__roLastScene=payload;
  window.dispatchEvent(new CustomEvent('ro:scenechange',{detail:payload}));
  if(first){incoming.classList.add('instant','front','shown',kbClass);void incoming.offsetWidth;incoming.classList.remove('instant');}
- else{incoming.classList.add('front');outgoing.classList.remove('front');void incoming.offsetWidth;incoming.classList.add('shown',kbClass);await new Promise(r=>setTimeout(r,motion.matches?0:1480));outgoing.classList.remove('shown','kb-a','kb-b');}
+ else{incoming.classList.add('front');outgoing.classList.remove('front');void incoming.offsetWidth;incoming.classList.add('shown',kbClass);await new Promise(r=>setTimeout(r,1480));outgoing.classList.remove('shown','kb-a','kb-b');}
  current=n;front=target;
 }catch(e){console.warn('Fundal indisponibil; se păstrează imaginea anterioară.',e);}finally{busy=false;schedule();}}
-document.addEventListener('visibilitychange',schedule);motion.addEventListener?.('change',schedule);advance();
+document.addEventListener('visibilitychange',schedule);advance();
 })();
 </script><script id="ro-vote-script">
 (()=>{
@@ -1102,8 +1101,7 @@ dialog.addEventListener('close',()=>{video.pause();try{video.currentTime=0;}catc
   const stage=hero?.querySelector('.hero-stage');
   const dustCanvas=document.getElementById('roHeroDust');
   const themeMeta=document.querySelector('meta[name="theme-color"]');
-  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-  const finePointer=matchMedia('(hover: hover) and (pointer: fine)');
+
 
   // --- 1. Motor de adaptare automată a culorilor din imaginea activă ---
   // Fallback sigur în caz de deschidere locală file:// unde browserul blochează getImageData
@@ -1321,7 +1319,7 @@ dialog.addEventListener('close',()=>{video.pause();try{video.currentTime=0;}catc
   function transitionTheme(target,instant,first){
     cancelAnimationFrame(tweenRaf);
     const [th1,ts,th2]=target;
-    if(instant||reducedMotion.matches){
+    if(instant){
       curTheme={h1:th1,s:ts,h2:th2};
       applyThemeValues(th1,ts,th2);
       return;
@@ -1355,7 +1353,7 @@ dialog.addEventListener('close',()=>{video.pause();try{video.currentTime=0;}catc
     if(!ctx)return;
     let w=0,h=0,raf=0,inView=true;
     let particles=[];
-    const pointer={x:-9999,y:-9999,active:false,nx:0,ny:0,cx:0,cy:0};
+    const pointer={x:-9999,y:-9999,active:false,isMouse:false,nx:0,ny:0,cx:0,cy:0};
 
     function desiredCount(){return window.innerWidth<=660?30:68;}
 
@@ -1390,10 +1388,10 @@ dialog.addEventListener('close',()=>{video.pause();try{video.currentTime=0;}catc
     }
 
     function draw(){
-      if(document.hidden||!inView||reducedMotion.matches){raf=0;return;}
-      if(stage&&finePointer.matches){
-        const tx=pointer.active?pointer.nx*-14:0;
-        const ty=pointer.active?pointer.ny*-10:0;
+      if(document.hidden||!inView){raf=0;return;}
+      if(stage){
+        const tx=(pointer.active&&pointer.isMouse)?pointer.nx*-14:0;
+        const ty=(pointer.active&&pointer.isMouse)?pointer.ny*-10:0;
         pointer.cx+=(tx-pointer.cx)*0.065;
         pointer.cy+=(ty-pointer.cy)*0.065;
         stage.style.setProperty('--hx',pointer.cx.toFixed(2)+'px');
@@ -1453,7 +1451,7 @@ dialog.addEventListener('close',()=>{video.pause();try{video.currentTime=0;}catc
     }
 
     function syncLoop(){
-      if(!document.hidden&&inView&&!reducedMotion.matches){
+      if(!document.hidden&&inView){
         if(!raf)raf=requestAnimationFrame(draw);
       }else if(raf){
         cancelAnimationFrame(raf);raf=0;
@@ -1466,6 +1464,7 @@ dialog.addEventListener('close',()=>{video.pause();try{video.currentTime=0;}catc
       pointer.y=e.clientY-rect.top;
       pointer.nx=(pointer.x/Math.max(1,rect.width))*2-1;
       pointer.ny=(pointer.y/Math.max(1,rect.height))*2-1;
+      pointer.isMouse=(e.pointerType!=='touch');
       pointer.active=true;
     },{passive:true});
     hero.addEventListener('pointerleave',()=>{pointer.active=false;},{passive:true});
@@ -1475,10 +1474,6 @@ dialog.addEventListener('close',()=>{video.pause();try{video.currentTime=0;}catc
     }
     window.addEventListener('resize',resize,{passive:true});
     document.addEventListener('visibilitychange',syncLoop);
-    reducedMotion.addEventListener?.('change',()=>{
-      if(reducedMotion.matches&&stage){stage.style.setProperty('--hx','0px');stage.style.setProperty('--hy','0px');}
-      syncLoop();
-    });
     resize();
     syncLoop();
   })();
