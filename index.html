@@ -459,6 +459,8 @@ html.ro-kbd #intrebari .faq details:has(> summary:focus-visible){
   --dyn-stat-b:#0a1c30;
   --dyn-nav-a:#142c53;
   --dyn-nav-b:#0b1d32;
+  --dyn-nav-a-rgb:20,44,83;
+  --dyn-nav-b-rgb:11,29,50;
   --dyn-btn-top:#94d2ff;
   --dyn-btn-mid:#4c9cf5;
   --dyn-btn-low:#2866d7;
@@ -683,6 +685,86 @@ footer{border-color:var(--dyn-border-soft)}
   .hero-stage .cinematic-scene{animation:none!important;transform:none!important}
   .hero-atmosphere{animation:none!important}
   #roHeroDust{display:none!important}
+}
+</style>
+<style id="ro-sticky-nav-style">
+html{scroll-padding-top:92px}
+#noutati{scroll-margin-top:92px}
+header.wrap{
+  position:sticky;
+  top:10px;
+  z-index:900;
+}
+header.wrap .nav{
+  border-color:rgba(var(--dyn-accent-rgb),.36);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.02) 52%,transparent 100%),
+    linear-gradient(105deg,rgba(var(--dyn-nav-a-rgb),.42),rgba(var(--dyn-nav-b-rgb),.34));
+  -webkit-backdrop-filter:blur(18px) saturate(1.55);
+  backdrop-filter:blur(18px) saturate(1.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 -1px 0 rgba(var(--dyn-accent-rgb),.14),0 10px 28px rgba(0,0,0,.20);
+  transition:background .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+header.wrap.is-scrolled .nav{
+  border-color:rgba(var(--dyn-accent-rgb),.46);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 52%,transparent 100%),
+    linear-gradient(105deg,rgba(var(--dyn-nav-a-rgb),.52),rgba(var(--dyn-nav-b-rgb),.44));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(var(--dyn-accent-rgb),.18),0 14px 36px rgba(0,0,0,.36);
+}
+header.wrap .ro-share,
+header.wrap .menu{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.11),transparent 58%),
+    rgba(var(--dyn-nav-b-rgb),.46);
+}
+.navlinks a{
+  position:relative;
+  transition:color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.navlinks a:hover{
+  background:rgba(var(--dyn-accent-rgb),.10);
+  color:#fff;
+}
+.navlinks a.is-active,
+.mobile-nav a.is-active{
+  color:#fff;
+  background:rgba(var(--dyn-accent-rgb),.19);
+  box-shadow:inset 0 0 0 1px rgba(var(--dyn-accent-rgb),.34);
+}
+header.wrap .mobile-nav{
+  position:absolute;
+  left:0;
+  right:0;
+  top:calc(100% + 8px);
+  z-index:901;
+  margin-top:0;
+  padding:10px;
+  gap:4px;
+  border-color:rgba(var(--dyn-accent-rgb),.42);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 48%,transparent 100%),
+    linear-gradient(145deg,rgba(var(--dyn-nav-a-rgb),.74),rgba(var(--dyn-nav-b-rgb),.68));
+  -webkit-backdrop-filter:blur(22px) saturate(1.55);
+  backdrop-filter:blur(22px) saturate(1.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 18px 42px rgba(0,0,0,.46);
+}
+header.wrap .mobile-nav a{
+  display:block;
+  padding:10px 14px;
+  border-radius:12px;
+}
+@media(max-width:660px){
+  header.wrap{top:8px}
+}
+@media(prefers-reduced-transparency:reduce){
+  header.wrap .nav,
+  header.wrap.is-scrolled .nav,
+  header.wrap .mobile-nav{
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+    background:linear-gradient(105deg,var(--dyn-nav-a),var(--dyn-nav-b));
+  }
 }
 </style>
 </head><body><header class="wrap"><nav class="nav" aria-label="Navigare principală"><a class="brand" href="#acasa"><img class="mark" src="logo-cg-ai.jpg" alt="CG AI" width="37" height="37"/> RO Sub Translator</a><div class="navlinks"><a href="#stare">Stare servicii</a><a href="#functionalitati">Funcționalități</a><a href="#instalare">Instalare</a><a href="#intrebari">FAQ</a></div><div class="ro-votes" id="roVotes" hidden role="group" aria-label="Evaluare add-on"><span class="ro-vote-label">Îți place add-on-ul?</span><div class="ro-vote-buttons"><button type="button" class="ro-vote-button" data-value="1" aria-label="Îmi place" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10M14 5l-1 5h6a2 2 0 0 1 2 2.4l-1.6 6a2 2 0 0 1-2 1.6H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h2l5-7a2 2 0 0 1 2 2Z"/></svg><span class="ro-vote-count">–</span></button><button type="button" class="ro-vote-button" data-value="-1" aria-label="Nu îmi place" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(180deg)"><path d="M7 10v10M14 5l-1 5h6a2 2 0 0 1 2 2.4l-1.6 6a2 2 0 0 1-2 1.6H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h2l5-7a2 2 0 0 1 2 2Z"/></svg><span class="ro-vote-count">–</span></button></div><span class="ro-vote-sr" role="status" id="roVoteStatus"></span></div><div class="ro-share-wrap"><button type="button" class="ro-share" id="roShare" aria-label="Distribuie pagina" title="Distribuie pagina"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg><span>Distribuie</span></button><span class="ro-share-status" id="roShareStatus" role="status" hidden></span></div><button class="menu" id="menu" aria-expanded="false" aria-controls="mobileNav">☰ Meniu</button></nav><nav class="mobile-nav" id="mobileNav" hidden><a href="#stare">Stare servicii</a><a href="#functionalitati">Funcționalități</a><a href="#instalare">Instalare</a><a href="#subdl">SubDL</a><a href="#noutati">Noutăți</a><a href="#intrebari">FAQ</a></nav></header><main id="acasa"><div class="wrap"><section class="hero" aria-labelledby="heroTitle"><div class="hero-stage" aria-hidden="true"><img class="cinematic-scene" alt="" aria-hidden="true" decoding="async"><img class="cinematic-scene" alt="" aria-hidden="true" decoding="async"></div><div class="hero-atmosphere" aria-hidden="true"></div><canvas id="roHeroDust" aria-hidden="true"></canvas><div class="hero-content"><div class="eyebrow">STREMIO / NUVIO ADD-ON / GOOGLE GEMINI</div><h1 id="heroTitle">Povestea rămâne.<span>Limba se schimbă.</span></h1><p>Filmele și serialele tale, cu subtitrări în română. Traducere din engleză cu Gemini, filtrarea indicațiilor sonore și verificări automate ale rezultatului.</p><div class="actions"><a class="btn btn-primary" href="https://ro-sub-translator-addon.onrender.com/" target="_blank" rel="noopener noreferrer">Configurează și instalează ↗</a><a class="btn btn-quiet" href="#stare">Vezi starea serviciilor ↓</a></div></div><div class="hero-credit">RO SUB TRANSLATOR / CINEMATIC EDITION</div></section><div class="strip"><span>✦ <strong>Traducere AI</strong></span><span>◈ <strong>OpenSubtitles + SubDL</strong></span><span>✓ <strong>Verificare QA</strong></span><span>↻ <strong>Model de rezervă</strong></span></div>
@@ -1215,6 +1297,8 @@ dialog.addEventListener('close',()=>{video.pause();try{video.currentTime=0;}catc
     st.setProperty('--dyn-stat-b',rgbHex(statB));
     st.setProperty('--dyn-nav-a',rgbHex(navA));
     st.setProperty('--dyn-nav-b',rgbHex(navB));
+    st.setProperty('--dyn-nav-a-rgb',navA.join(','));
+    st.setProperty('--dyn-nav-b-rgb',navB.join(','));
     st.setProperty('--dyn-btn-top',rgbHex(btnTop));
     st.setProperty('--dyn-btn-mid',rgbHex(btnMid));
     st.setProperty('--dyn-btn-low',rgbHex(btnLow));
@@ -1417,6 +1501,108 @@ dialog.addEventListener('close',()=>{video.pause();try{video.currentTime=0;}catc
   }
   cards.forEach(bindSpotlight);
   faqCards.forEach(bindSpotlight);
+})();
+</script>
+<script id="ro-sticky-haptic-script">
+(()=>{'use strict';
+  // --- 1. Bară sticky: stare la scroll, secțiune activă & închidere meniu mobil la click în afară / Escape ---
+  const header=document.querySelector('header.wrap');
+  const menuBtn=document.getElementById('menu');
+  const mobileNav=document.getElementById('mobileNav');
+  const desktopLinks=[...document.querySelectorAll('.navlinks a[href^="#"]')];
+  const mobileLinks=[...document.querySelectorAll('.mobile-nav a[href^="#"]')];
+
+  function collectPairs(links){
+    return links.map(a=>({
+      link:a,
+      section:document.getElementById(a.getAttribute('href').slice(1))
+    })).filter(x=>x.section);
+  }
+  const desktopPairs=collectPairs(desktopLinks);
+  const mobilePairs=collectPairs(mobileLinks);
+
+  let scrollRaf=0;
+  function updateActive(pairs){
+    if(!pairs.length)return;
+    const threshold=170;
+    let active=null;
+    let bestTop=-Infinity;
+    for(const item of pairs){
+      const top=item.section.getBoundingClientRect().top;
+      if(top<=threshold&&top>bestTop){
+        bestTop=top;
+        active=item;
+      }
+    }
+    if(window.scrollY<110)active=null;
+    for(const item of pairs){
+      const on=item===active;
+      item.link.classList.toggle('is-active',on);
+      if(on)item.link.setAttribute('aria-current','location');
+      else item.link.removeAttribute('aria-current');
+    }
+  }
+
+  function syncHeader(){
+    scrollRaf=0;
+    if(header)header.classList.toggle('is-scrolled',window.scrollY>18);
+    updateActive(desktopPairs);
+    updateActive(mobilePairs);
+  }
+
+  function scheduleSync(){
+    if(!scrollRaf)scrollRaf=requestAnimationFrame(syncHeader);
+  }
+
+  window.addEventListener('scroll',scheduleSync,{passive:true});
+  window.addEventListener('resize',scheduleSync,{passive:true});
+  syncHeader();
+
+  if(menuBtn&&mobileNav){
+    document.addEventListener('click',e=>{
+      if(mobileNav.hidden)return;
+      if(!header.contains(e.target)){
+        mobileNav.hidden=true;
+        menuBtn.setAttribute('aria-expanded','false');
+      }
+    });
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&!mobileNav.hidden){
+        mobileNav.hidden=true;
+        menuBtn.setAttribute('aria-expanded','false');
+        menuBtn.focus();
+      }
+    });
+  }
+
+  // --- 2. Feedback haptic discret (vibrație pe mobil la atingere butoane, tab-uri și FAQ) ---
+  const canVibrate=typeof navigator==='object'&&typeof navigator.vibrate==='function';
+  let lastBuzz=0;
+  function buzz(ms){
+    if(!canVibrate)return;
+    const now=Date.now();
+    if(now-lastBuzz<35)return;
+    lastBuzz=now;
+    try{navigator.vibrate(ms);}catch{}
+  }
+
+  document.addEventListener('click',e=>{
+    const target=e.target instanceof Element?e.target:null;
+    if(!target)return;
+    const summary=target.closest('#intrebari .faq summary');
+    if(summary){
+      const details=summary.parentElement;
+      const willOpen=details?!details.open:true;
+      buzz(willOpen?12:8);
+      return;
+    }
+    const primaryBtn=target.closest('.btn-primary,#geminiTutorialOpen');
+    if(primaryBtn){buzz(14);return;}
+    const actionBtn=target.closest('.btn,.ro-share,.menu,.gemini-tutorial-close,.ro-vote-button');
+    if(actionBtn){buzz(10);return;}
+    const navLink=target.closest('.navlinks a,.mobile-nav a,.brand,.footer-nav a');
+    if(navLink){buzz(8);}
+  },{passive:true});
 })();
 </script>
 </body></html>
